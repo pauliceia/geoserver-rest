@@ -29,17 +29,17 @@ Follow the README of [pdc](https://github.com/pauliceia/pdc), which sets up the 
 curl http://localhost:3005/
 ```
 
-The configuration comes from environment variables, set in pdc in `env_files/geoserver_rest.env`. The main ones are `URL_GEOSERVER` (in pdc, `http://pauliceia-geoserver:8080/geoserver`), `USER_GEOSERVER` and `PASS_GEOSERVER`, which must match the GeoServer credentials. The others are listed in `_config/environment.js`.
+The configuration comes from environment variables, set in pdc in `env_files/geoserver_rest.env`. The main ones are `URL_GEOSERVER` (in pdc, `http://pauliceia-geoserver:8080/geoserver`), `USER_GEOSERVER` and `PASS_GEOSERVER`, which must match the GeoServer credentials. The others are listed in `_config/environment-test.js`.
 
 The routes do not require a token (the policy in `policies/auth.js` is not applied to them), so keep the service reachable only inside the Docker network.
 
 ## Documentation
 
-The routes are documented in [`routes/doc`](routes/doc), with parameters, examples and errors ([apiDoc](https://apidocjs.com) format).
+The routes are documented in [`routes/doc`](routes/doc), with parameters, examples and errors.
 
 ## Troubleshooting
 
-**The container stops right after starting, with `Cannot find module`.** The dependencies were not installed. They must be installed with `npm install --before=2018-09-28`, because the current versions do not run on the Node of the image (see pdc).
+**The container stops right after starting, with `Cannot find module`.** If the missing module is `_config/environment`, create it from the model: `cp _config/environment-test.js _config/environment.js`. The file is kept out of Git because, on the servers, it holds the real configuration; locally, the model works as it is (the setup of pdc creates it). If another module is missing, the dependencies were not installed: they must be installed with `npm install --before=2018-09-28`, because the current versions do not run on the Node of the image (see pdc).
 
 **`ERRO: connection with geoserver` or `workspace or datastore not found`.** The service cannot reach GeoServer, or the workspace, datastore or password is wrong. Check `URL_GEOSERVER` and `PASS_GEOSERVER`, and that the workspace `pauliceia` and the datastore exist in GeoServer.
 
@@ -47,7 +47,7 @@ The routes are documented in [`routes/doc`](routes/doc), with parameters, exampl
 
 ## Pauliceia 2.0
 
-Pauliceia 2.0 is an open source, collaborative web platform to map the history of São Paulo between 1870 and 1940. It is developed by the [Hímaco group](https://himaco.unifesp.br) (History, Maps and Computers, UNIFESP). This service was originally created by researchers of INPE.
+Pauliceia 2.0 is an open source, collaborative web platform to map the history of São Paulo between 1870 and 1940. It is developed by the [Hímaco group](https://himaco.unifesp.br) (História, Mapas e Computadores, UNIFESP), and this service was originally created by researchers of INPE (Instituto Nacional de Pesquisas Espaciais).
 
 ## License
 
